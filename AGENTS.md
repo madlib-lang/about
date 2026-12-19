@@ -5,7 +5,7 @@ Context for agents working with Madlib code and this repo's project listings.
 ## Scope
 
 - Madlib is a Haskell-semantics language with a JavaScript-like surface: ADTs, pattern matching, currying and type inference, written with arrow functions, braces and C-style calls.
-- This repo lists Madlib projects by domain and tabulates the released ones.
+- This repo lists Madlib [projects by domain](https://github.com/madlib-lang/about/blob/main/projects-by-domain.md) and [tabulates the published ones](https://github.com/madlib-lang/about/blob/main/published-projects.md).
 - `◌` marks an unreleased project. Planned projects may be listed before their repos exist.
 - Most projects are owned by `brekk`. These are not: madserver, madui, madmarkdown-parser, madmarkdown-renderer, madparser, maddoc, maddoc-cli, strata, madjwt, madpostgres, madsqlite, madraylib, madpanda3d, madreact, madlib-website (madlib-lang), and game-of-life and madchat (aboeglin).
 
