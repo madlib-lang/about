@@ -195,8 +195,8 @@ main = () => {
 These are community conventions, not language requirements.
 
 - Import names mirror the module: `import List from "List"`. The only shortenings are `import Fn from "Function"` and `import Dict from "Dictionary"`. Import `Maybe` by name.
-- Everything is a pipe. Use `pipe(...)` chains of point-free stages. Name a lambda only if its value is used more than once or the chain is unreadable.
-- No `|>` operator. `pipe` as a plain function call is fine.
+- Prefer everything being piped. Use `pipe(...)` chains of point-free stages. Name a lambda only if its value is used more than once or the chain is unreadable.
+- Eschew usage of the pipeline `|>` operator. `pipe` as a plain function call is fine.
 - Eta-reduce identity closures:
 
 ```mad
@@ -216,7 +216,7 @@ pipe(
 )("./table.md")                                                      // ✓
 ```
 
-- Put the data argument last. Use `$` as a placeholder when it isn't:
+- Put the data argument last. Use `$` as a placeholder for easier partial application:
 
 ```mad
 division = (a, b) => a / b
@@ -225,7 +225,7 @@ valueOverFive = division($, 5)  // a => a / 5
 ```
 
 - `when` and `unless` are `ifElse` with `identity` on the unused branch. They are made for threading through `pipe`.
-- Use `??` for Maybe defaults in direct expressions (record fields, `where` branches, bindings). It cannot be a pipe stage.
+- Use `maybeValue ?? discreteValue` for Maybe defaults in direct expressions (record fields, `where` branches, bindings). It cannot be a pipe stage. This is equivalent to `Maybe.fromMaybe(discreteValue, maybeValue)`.
 - In pipes use `Maybe.fromMaybe(default)`.
 
 ```mad
@@ -234,12 +234,12 @@ latestTag: row.tag ?? ""
 pipe(fetchTag, Maybe.fromMaybe("latest"), ...)
 ```
 
-- For debug output use `IO.pTrace("label", value)`. It pretty-prints and is `Show`-bound.
+- For debug output use `IO.pTrace("label", value)`. It pretty-prints and is `Show`-bound. Many userland projects use `party-bus` for this, as it provides a 1:1 interface with `IO.pTrace` but is conditional and filterable.
 
 ## Testing
 
-- `Test` (prelude, run with `madlib test`) is for behaviour with setup and side effects. Bind assertions with `<-` inside `do`, and use `_ <-` for discarded ones. A failing assertion in a `<-` binding aborts the whole block, which is why ending with `return {}` is preferred to returning the last assertion.
-- `Study` (package) is for pure functions, as `#[input, expected]` tables. Prefer it for reusable rigs, segmented reporting and input/output tables.
+- `Test` (prelude, run with `madlib test`) is for behavior with setup and side effects. Bind assertions with `<-` inside `do`, and use `_ <-` for discarded ones. A failing assertion in a `<-` binding aborts the whole block, failing-fast, consistent with `chain` operations.
+- `Study` (package) is for pure functions, as `#[input, expected]` tables. Prefer it for reusable rigs, segmented reporting and input/output tables, as it does not fail-fast the same way.
 - `study/Cli` is for executable output tests.
 - Spec files are `<Thing>.spec.mad`, colocated with the module (`src/Version.spec.mad` beside `src/Version.mad`).
 - Run specs before tagging a release.
