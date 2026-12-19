@@ -19,8 +19,8 @@ Context for agents working with Madlib code and this repo's project listings.
 
 ## Syntax
 
-- Definition: `name = (args) => body`. All functions are curried, so `add(5)` is partial application.
-- Type signature: `modX :: (a -> a) -> Maybe x -> Maybe x`.
+- Definition: `name = (args) => body` / `add = (a, b) => a + b`. All functions are curried, so `add(5)` is partial application where `a` is 5. `$` can be used as a placeholder: `add($, 5)` sets `b` to 5 instead, while waiting for `a`.
+- Type signatures look just like Haskell: `add :: Integer -> Integer -> Integer`. This comes before the concrete definition, and cannot be `export`ed.
 - `if (c) { a } else { b }` is an expression and `else` is mandatory. Ternary: `c ? a : b`.
 - String concat is `++`. Interpolation uses backticks: `` `text ${show(x)} more` ``.
 - Lists are `[a, b]`. Tuples are `#[a, b]`. The boolean type is `Boolean`, not `Bool`.
