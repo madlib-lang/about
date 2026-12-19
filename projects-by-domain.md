@@ -133,3 +133,6 @@ This file is a temporary artifact and will eventually be superseded by the forth
 * [mad-examples](https://github.com/brekk/mad-examples) ◌ - Common software problems solved with Madlib
 * [mad-notes](https://github.com/brekk/mad-notes) ◌ - Obsidian notes about Madlib
 * [tidepool](https://github.com/brekk/tidepool) ◌ - A Madlib build-along
+
+## Internet of Things
+* [hectic](https://github.com/brekk/hectic) ◌ - [Busy Bar](https://busy.app/products/busy-bar) IoT display integration
