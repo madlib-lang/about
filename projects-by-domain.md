@@ -42,6 +42,7 @@ This file is a temporary artifact and will eventually be superseded by the forth
 * [radicle](https://github.com/brekk/radicle) ◌ - Word stemmer, to relate, relating, related, relatedly
 * [sleuth](https://github.com/brekk/sleuth) ◌ - Regex testing
 * [spirit-gum](https://github.com/brekk/spirit-gum) - Rule-based parsing of a file into in-memory entities
+* [bespoke](https://github.com/brekk/bespoke) - Read and render JSON with custom sorting
 
 ## Data formats
 * [sane](https://github.com/brekk/sane) ◌ - XML parsing
