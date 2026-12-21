@@ -130,6 +130,7 @@ This file is a temporary artifact and will eventually be superseded by the forth
 * [upright-citizen](https://github.com/brekk/upright-citizen) ◌ - Modeling weighted wants and needs
 
 ## Docs and learning
+* [mad-docs](https://github.com/brekk/mad-docs) ◌ - Most detailed documentation for Madlib
 * [mad-examples](https://github.com/brekk/mad-examples) ◌ - Common software problems solved with Madlib
 * [mad-notes](https://github.com/brekk/mad-notes) ◌ - Obsidian notes about Madlib
 * [tidepool](https://github.com/brekk/tidepool) ◌ - A Madlib build-along
