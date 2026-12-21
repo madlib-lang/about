@@ -72,7 +72,7 @@ nextDay = (d) => where(d) {
 ## Imports
 
 ```mad
-import IO from "IO"                       // named from stdlib
+import IO from "IO"                        // named from stdlib
 import List from "List"                    // namespaced
 import Party from "PartyBus"               // third-party package
 import type { Maybe } from "Maybe"         // type import, deconstructed
@@ -94,7 +94,14 @@ import { Just, Nothing } from "Maybe"
 
 ## Standard library
 
+Madlib's standard library is called Prelude, the same as Haskell.
+
 Modules: Alternative, Applicative, Array, Bifunctor, Byte, ByteArray, Char, Compare, Control, Crypto, Date, Dictionary, Directory, Either, File, FilePath, Float, Function, Functor, Http, Integer, IO, Json, List, Math, Maybe, Monad, MonadRec, Network, Number, Parse, PrettyPrint, Process, Random, Scan, Set, Short, Show, Stream, String, StringBuilder, Terminal, Test, Thread, Tuple, Url, Wish.
+
+
+## Main files
+
+These are executable files which have a `main` function.
 
 ```mad
 import IO from "IO"
@@ -109,6 +116,20 @@ main = () => {
     IO.pTrace("pretty trace records")
   )(2)
 }
+```
+`main`'s type is `main :: List String -> {}` where the values applied are the arguments given to the executable:
+
+```madlib
+import IO from "IO"
+
+main = (args) => {
+  IO.pTrace("arguments", args) 
+}
+```
+If the above file is named `Arguments.mad`, running `madlib run src/Arguments.mad -- hello world` will print something like:
+
+```
+arguments ["/build/src/Arguments.mjs", "hello", "world"]
 ```
 
 `Function` combinators:
@@ -125,7 +146,7 @@ main = () => {
 | `not(b)` | functional `!` |
 | `noop(x)` | anything in, Unit out |
 
-`Random` is a Mersenne twister, for seeded randomness in tests.
+`Random` is a Mersenne twister, for seeded randomness.
 
 ## Interfaces
 
@@ -182,12 +203,19 @@ The fix is an inline annotation, or a Madlib operation that forces the type:
 
 ```mad
 #- import P from "node:path" -#
+import IO from "IO"
+
+
+
 main = () => {
+  unhappy = #- P.delimiter -#
   a = (#- P.delimiter -# :: String)
   happy = "" ++ #- P.delimiter -#
-  b = (#- "" + P.delimiter -# :: String)
-  IO.pTrace("VVVV", #[a, happy, b])
+  b :: String
+  b = #- "" + P.delimiter -#
+  IO.pTrace("delimiter 4-tuple:", #[unhappy, a, happy, b])
 }
+
 ```
 
 ## Style
