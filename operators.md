@@ -1,4 +1,4 @@
-# Operators: Haskell, PureScript, Scala → Madlib
+# Operators: Madlib versus Haskell, PureScript, Scala
 
 ## Functions
 
