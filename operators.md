@@ -1,7 +1,5 @@
 # Operators: Haskell, PureScript, Scala → Madlib
 
-`†` = not verified against source.
-
 ## Functions
 
 | Meaning | Madlib | Haskell | PureScript | Scala |
@@ -9,30 +7,30 @@
 | Invoke `f` and apply its output to invoke `g`  | `pipe(f, g)` | `f >>> g` | `f >>> g` | `f andThen g` |
 | Invoke `g` and apply its output to invoke `f`  | `pipe(g, f)`| `g . f` | `g <<< f` | `g compose f` |
 | Apply  | `f(x)` | `f $ x` | `f $ x` † | `f(x)` |
-| Pipe a value| `pipe(f)(x)` | `x & f` | `x # f` † | `x.pipe(f)` †  |
-| Placeholder  | `divide($, 5)` | `(/ 5)` | `(_ / 5)` | `_ / 5` † |
+| Pipe a value| `pipe(f)(x)` | `x & f` | `x # f` † | `x.pipe(f)`  |
+| Partial application | `divide($, 5)` | `(/ 5)` | `(_ / 5)` | `_ / 5` |
 
 ## Containers and effects
 
 | Meaning | Madlib | Haskell | PureScript | Scala |
 |---|---|---|---|---|
-| Wrap| `of(x)`, `pure(x)` | `pure x` | `pure x` | `Some(x)` †  |
-| Map | `map(f, m)`| `f <$> m` | `f <$> m` | `m.map(f)` † |
+| Wrap| `of(x)`, `pure(x)` | `pure x` | `pure x` | `Some(x)`  |
+| Map | `map(f, m)`| `f <$> m` | `f <$> m` | `m.map(f)` |
 | Bind | `chain(f, m)`| `m >>= f` | `m >>= f` | `m.flatMap(f)` |
-| Kleisli, `f` then `g` | `pipe(f, chain(g))` | `f >=> g` | `f >=> g` | `Kleisli(f) andThen Kleisli(g)` (Cats) † |
-| Applicative apply  | `ap(mf, m)` | `mf <*> m` | `mf <*> m` | `mf.ap(m)` (Cats) † |
-| Alternative  | `alt(a, b)`, `a <\|> b` | `a <\|> b` | `a <\|> b` | `a orElse b` |
+| Kleisli, `f` then `g` | `pipe(f, chain(g))` | `f >=> g` | `f >=> g` | `Kleisli(f) andThen Kleisli(g)` ([Cats](https://typelevel.org/cats/datatypes/kleisli.html)) |
+| Applicative apply  | `ap(mf, m)` | `mf <*> m` | `mf <*> m` | `mf.ap(m)` (Cats) |
+| Alternative  | `alt(a, b)`, `a <\|> b` | `a <\|> b` | `a <\|> b` | `a.orElse(b)` |
 | Maybe default  | `m ?? d`, `fromMaybe(d, m)` | `fromMaybe d m` | `fromMaybe d m` | `m.getOrElse(d)` |
-| Bind in a block  | `<-` in `do` | `<-` in `do` | `<-` in `do` | `<-` in `for` † |
+| Bind in a block  | `<-` in `do` | `<-` in `do` | `<-` in `do` | `<-` in `for` |
 
 ## Data and comparison
 
 | Meaning | Madlib | Haskell | PureScript | Scala |
 |---|---|---|---|---|
-| Append  | `++`, `<>` | `++`, `<>` | `<>` | `++` † |
-| Prepend | `[x, ...xs]` | `x : xs` | `x : xs` | `x :: xs` † |
-| Not equal  | `!=` | `/=` | `/=` | `!=` † |
-| Type annotation  | `::` | `::` | `::` | `:` † |
+| Append  | `++`, `<>` | `++`, `<>` | `<>` | `:+` |
+| Prepend | `[x, ...xs]` | `x : xs` | `x : xs` | `++:` |
+| Not equal  | `!=` | `/=` | `/=` | `!=` |
+| Type annotation  | `::` | `::` | `::` | `:` (inline) |
 
 ## False friends
 
