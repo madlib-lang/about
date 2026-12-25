@@ -9,7 +9,7 @@ This file is a temporary artifact and will eventually be superseded by the forth
 * [mad-at-json](https://github.com/brekk/mad-at-json) - `madlib.json` related utilities
 
 ## Interfaces
-* [origami](https://github.com/brekk/origami) ◌ - Foldable interface: `foldMap`, `foldLeft`, `foldRight`
+* [origami](https://github.com/brekk/origami) - Foldables and Traversables
 * [mutant](https://github.com/brekk/mutant) ◌ - Early trait-based, extensible definition system
 
 ## Testing
@@ -95,7 +95,7 @@ This file is a temporary artifact and will eventually be superseded by the forth
 * [carabiner](https://github.com/brekk/carabiner) ◌ - Pre-publish checks against downstream dependents
 * [challenger](https://github.com/brekk/challenger) ◌ - whim-based test runner
 * [craving](https://github.com/brekk/craving) - Converts a Madlib file into a directed graph of dependencies in DOT format
-* [locksmith](https://github.com/brekk/locksmith) ◌ - Lockfile fixery
+* [locksmith](https://github.com/brekk/locksmith) - Lockfile fixery
 * [mad-literate](https://github.com/brekk/mad-literate) - Literate programming, runnable markdown with madlib inside
 * [maddoc-cli](https://github.com/madlib-lang/maddoc-cli) - CLI for maddoc
 * [maddoc](https://github.com/madlib-lang/maddoc) - Document generator for `madlib doc` JSON output
